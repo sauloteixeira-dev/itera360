@@ -6,7 +6,7 @@ public class Jogos
     public string NomeJogo { get; set; }
     public string GeneroJogo { get; set; }
     public string PlataformaJogo { get; set; }
-    public string DisponibilidadeJogo { get; set; }
+    public bool DisponibilidadeJogo { get; set; }
 
     public ICollection<Alugueis> Alugueis { get; set; } = new List<Alugueis>();
 }

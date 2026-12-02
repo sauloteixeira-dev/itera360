@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DesafioEfCore.Migrations
 {
     [DbContext(typeof(Contexto))]
-    [Migration("20261201005329_FuncJogos")]
-    partial class FuncJogos
+    [Migration("20261202004117_InitialCreate")]
+    partial class InitialCreate
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -40,7 +40,7 @@ namespace DesafioEfCore.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("Data Aluguel");
 
-                    b.Property<DateTime>("DataDevolucaoAluguel")
+                    b.Property<DateTime?>("DataDevolucaoAluguel")
                         .HasColumnType("datetime2")
                         .HasColumnName("Data Devolução");
 
@@ -91,8 +91,8 @@ namespace DesafioEfCore.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("JogoId"), 1L, 1);
 
-                    b.Property<string>("DisponibilidadeJogo")
-                        .HasColumnType("nvarchar(max)")
+                    b.Property<bool>("DisponibilidadeJogo")
+                        .HasColumnType("bit")
                         .HasColumnName("Disponibilidade do Jogo");
 
                     b.Property<string>("GeneroJogo")

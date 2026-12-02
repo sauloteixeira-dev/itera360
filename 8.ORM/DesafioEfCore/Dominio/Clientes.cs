@@ -8,7 +8,5 @@ public class Clientes
     public string TelefoneClientes { get; set; }
 
 
-    // public int AlugueisId { get; set; }
-    // public Alugueis Alugueis { get; set; }
     public ICollection<Alugueis> Alugueis { get; set; } = new List<Alugueis>();
 }

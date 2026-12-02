@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace DesafioEfCore.Migrations
 {
-    public partial class criartabelas : Migration
+    public partial class InitialCreate : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -33,7 +33,7 @@ namespace DesafioEfCore.Migrations
                     NomedoJogo = table.Column<string>(name: "Nome do Jogo", type: "nvarchar(max)", nullable: true),
                     GênerodoJogo = table.Column<string>(name: "Gênero do Jogo", type: "nvarchar(max)", nullable: true),
                     PlataformadoJogo = table.Column<string>(name: "Plataforma do Jogo", type: "nvarchar(max)", nullable: true),
-                    DisponibilidadedoJogo = table.Column<string>(name: "Disponibilidade do Jogo", type: "nvarchar(max)", nullable: true)
+                    DisponibilidadedoJogo = table.Column<bool>(name: "Disponibilidade do Jogo", type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -47,7 +47,7 @@ namespace DesafioEfCore.Migrations
                     AlugueisId = table.Column<int>(name: "Alugueis Id", type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     DataAluguel = table.Column<DateTime>(name: "Data Aluguel", type: "datetime2", nullable: false),
-                    DataDevolução = table.Column<DateTime>(name: "Data Devolução", type: "datetime2", nullable: false),
+                    DataDevolução = table.Column<DateTime>(name: "Data Devolução", type: "datetime2", nullable: true),
                     ClienteId = table.Column<int>(type: "int", nullable: false),
                     JogosId = table.Column<int>(type: "int", nullable: false)
                 },
