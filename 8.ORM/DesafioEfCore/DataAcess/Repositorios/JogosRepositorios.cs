@@ -90,14 +90,77 @@ public class JogosRepositorios
             return 2;
         }
     }
-
-    public void MostrarTodosJogosCadastrados()
+    #region Relatorios
+    public void OsDezMaisAlugados()
     {
-        var jogosCadastrados = _contexto.Jogos.ToList();
-        Console.WriteLine("Jogos Cadastrados: \n");
+
+
+        var jogosMaisAlugados = _contexto.Alugueis.Take(10)
+        .GroupBy(a => new { a.JogosId, a.Jogos.NomeJogo })
+        .Select(grupo => new
+        {
+            JogoId = grupo.Key.JogosId,
+            NomeDoJogo = grupo.Key.NomeJogo,
+            TotalAlugueis = grupo.Count()
+        })
+        .OrderByDescending(x => x.TotalAlugueis)
+        .ToList();
+
+        Console.WriteLine("--- 10 Jogos Mais Alugados\n");
+        int posicao = 1;
+        foreach (var jogos in jogosMaisAlugados)
+        {
+            Console.WriteLine($"{posicao}. Nome: {jogos.NomeDoJogo} - {jogos.TotalAlugueis}");
+            posicao++;
+        }
+        Console.WriteLine("");
+    }
+
+
+    public void MostrarJogosDisponiveisParaAluguel()
+    {
+        var jogosCadastrados = _contexto.Jogos
+        .Where(j => j.DisponibilidadeJogo == true)
+        .ToList();
+
+        Console.WriteLine("Jogos Disponíveis para Aluguel: \n");
         foreach (var jogos in jogosCadastrados)
         {
-            Console.WriteLine($"Id: {jogos.JogoId} - Nome: {jogos.NomeJogo} - Genero: {jogos.GeneroJogo} - Plataforma: {jogos.PlataformaJogo} - Disponibilidade: {jogos.DisponibilidadeJogo}");
+            string status = jogos.DisponibilidadeJogo ? "Disponível" : "Alugado";
+            Console.WriteLine($"Id: {jogos.JogoId} - Nome: {jogos.NomeJogo} - Genero: {jogos.GeneroJogo} - Plataforma: {jogos.PlataformaJogo} - Disponibilidade: {status}");
         }
+        Console.WriteLine("");
     }
+
+    public void TodosJogos()
+    {
+        var todosJogosCadastrados = _contexto.Jogos.ToList();
+
+        if (todosJogosCadastrados.Count == 0)
+        {
+            Console.WriteLine("Não existem jogos cadastrados!");
+            return;
+        }
+
+        Console.WriteLine("Lista de todos os jogos cadastrados:");
+        foreach (var jogo in todosJogosCadastrados)
+        {
+            string status = jogo.DisponibilidadeJogo ? "Disponível" : "Alugado";
+            Console.WriteLine($"Id: {jogo.JogoId} - Nome: {jogo.NomeJogo} - Status: {status}");
+        }
+        Console.WriteLine();
+    }
+
+
+
+
+
+
+    #endregion
+
+
+
+
+
+
 }

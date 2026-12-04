@@ -14,88 +14,53 @@ public class AlugueisRepositorios
 
     //Chamadas no Banco de dados
 
-    public void RegistrarNovoAluguel(int idCliente, int idJogo, DateTime dataAluguel, DateTime DataDevolucao)
+    public void RegistrarNovoAluguel(int idCliente, int idJogo, DateTime DataDevolucao)
     {
-        // Busca o jogo pelo ID
+
         var jogo = _contexto.Jogos.FirstOrDefault(j => j.JogoId == idJogo);
 
-        // Verifica se o jogo existe e está disponível
+
         if (jogo == null)
         {
             Console.WriteLine("Jogo não encontrado!");
             return;
         }
 
-        if (!jogo.DisponibilidadeJogo)
+        if (jogo.DisponibilidadeJogo == false)
         {
             Console.WriteLine("Este jogo não está disponível para aluguel!");
             return;
         }
 
-        // Altera a disponibilidade para false
-        jogo.DisponibilidadeJogo = false;
-
-        // Cria o novo aluguel
         var novoAluguel = new Alugueis
         {
             ClienteId = idCliente,
             JogosId = idJogo,
-            DataAluguel = dataAluguel,
+            DataAluguel = DateTime.Now,
             DataDevolucaoAluguel = DataDevolucao
         };
 
-        // Adiciona o aluguel
+        jogo.DisponibilidadeJogo = false;
+
+
         _contexto.Alugueis.Add(novoAluguel);
 
-        // Salva as alterações no banco
+
         _contexto.SaveChanges();
 
         Console.WriteLine("Aluguel cadastrado com sucesso!");
     }
 
-    public void RegistrarDevolucao(int idAluguel)
-    {
-        // Busca o aluguel pelo ID
-        var aluguel = _contexto.Alugueis.FirstOrDefault(a => a.AlugueisId == idAluguel);
-
-        if (aluguel == null)
-        {
-            Console.WriteLine("Aluguel não encontrado!");
-            return;
-        }
-
-        // Verifica se o aluguel já foi devolvido
-        if (aluguel.DataDevolucaoAluguel != null)
-        {
-            Console.WriteLine("Este aluguel já foi devolvido!");
-            return;
-        }
-
-        // Busca o jogo relacionado ao aluguel
-        var jogo = _contexto.Jogos.FirstOrDefault(j => j.JogoId == aluguel.JogosId);
-
-        if (jogo == null)
-        {
-            Console.WriteLine("Jogo não encontrado!");
-            return;
-        }
-
-        // Atualiza a disponibilidade do jogo
-        jogo.DisponibilidadeJogo = true;
-
-        aluguel.DataDevolucaoAluguel = DateTime.Now;
-
-        _contexto.SaveChanges();
-
-        Console.WriteLine("Jogo devolvido com sucesso!");
-    }
 
 
     public void MostrarJogosAlugados()
     {
         var jogosAlugados = _contexto.Alugueis
             .Include(a => a.Jogos)
-            .Where(a => a.DataDevolucaoAluguel == null)
+            .Include(a => a.Clientes)
+            .Where(a => !a.Jogos.DisponibilidadeJogo)
+            .GroupBy(a => a.JogosId)
+            .Select(g => g.OrderByDescending(a => a.AlugueisId).First())
             .ToList();
 
         if (jogosAlugados.Count == 0)
@@ -104,14 +69,107 @@ public class AlugueisRepositorios
             return;
         }
 
+        Console.WriteLine("Lista de jogos Alugados:");
         foreach (var aluguel in jogosAlugados)
         {
-            Console.WriteLine(
-                $"Id Aluguel: {aluguel.AlugueisId} - " +
-                $"Id Jogo: {aluguel.JogosId} - " +
-                $"Nome: {aluguel.Jogos.NomeJogo} - " +
-                $"Disponível: {aluguel.Jogos.DisponibilidadeJogo}"
-            );
+            Console.WriteLine($"Id Aluguel: {aluguel.AlugueisId} - Id Jogo: {aluguel.JogosId} - Nome: {aluguel.Jogos.NomeJogo} - Alugado em: {aluguel.DataAluguel:dd/MM/yyyy} - Previsão Devolução: {aluguel.DataDevolucaoAluguel:dd/MM/yyyy}");
+        }
+        Console.WriteLine("");
+    }
+
+    public void RegistrarDevolucao(int idAluguel)
+    {
+        var aluguel = _contexto.Alugueis
+            .Include(a => a.Jogos)
+            .FirstOrDefault(a => a.AlugueisId == idAluguel);
+
+        if (aluguel == null)
+        {
+            Console.WriteLine("Aluguel não encontrado!");
+            return;
+        }
+
+        if (aluguel.Jogos == null)
+        {
+            Console.WriteLine("Jogo não encontrado!");
+            return;
+        }
+
+        if (aluguel.Jogos.DisponibilidadeJogo)
+        {
+            Console.WriteLine("Este jogo já foi devolvido e está disponível!");
+            return;
+        }
+
+        
+        var ultimoAluguelDoJogo = _contexto.Alugueis
+            .Where(a => a.JogosId == aluguel.JogosId)
+            .OrderByDescending(a => a.AlugueisId)
+            .FirstOrDefault();
+
+        if (ultimoAluguelDoJogo != null && ultimoAluguelDoJogo.AlugueisId != idAluguel)
+        {
+            Console.WriteLine("Este é um registro de aluguel antigo que já foi encerrado!");
+            return;
+        }
+
+        aluguel.Jogos.DisponibilidadeJogo = true;
+        aluguel.DataDevolucaoAluguel = DateTime.Now;
+
+        _contexto.SaveChanges();
+
+        Console.WriteLine("Jogo devolvido com sucesso!");
+    }
+
+
+
+
+
+    public int MostrarQuantidadeDeAlugueisDisponíveis()
+    {
+        var AlugueisDisponiveis = _contexto.Alugueis.Include(a => a.Jogos).Count();
+
+        if (AlugueisDisponiveis > 0)
+        {
+            return AlugueisDisponiveis;
+        }
+        else
+        {
+            return 0;
         }
     }
+
+    #region Relatórios
+
+
+    public void MostrarJogosAlugadosAtrasados()
+    {
+        int dias = 365;
+        var dataLimite = DateTime.Now.AddDays(-dias);
+
+        var jogosAlugados = _contexto.Alugueis
+            .Include(a => a.Jogos)
+            .Where(a => a.Jogos.DisponibilidadeJogo == false && a.DataAluguel <= dataLimite)
+            .OrderBy(a => a.DataAluguel)
+            .ToList();
+
+        if (jogosAlugados.Count == 0)
+        {
+            Console.WriteLine("Não existem jogos alugados atrasados!");
+            return;
+        }
+
+        Console.WriteLine("Lista de jogos Alugados Atrasados:");
+        foreach (var aluguel in jogosAlugados)
+        {
+
+            Console.WriteLine($"Id Aluguel: {aluguel.AlugueisId} - Id Jogo: {aluguel.JogosId} - Nome: {aluguel.Jogos.NomeJogo} - Alugado em: {aluguel.DataAluguel:dd/MM/yyyy}");
+        }
+        Console.WriteLine("");
+    }
+
+
+
+
+    #endregion
 }

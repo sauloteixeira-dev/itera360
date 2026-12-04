@@ -97,5 +97,31 @@ public class ClienteRepositorios
         Console.WriteLine($"Jogo removido com Sucesso!");
         _contexto.SaveChanges();
     }
+
+    #region Relatorios
+    public void ClientesQueMaisAlugam()
+    {
+        var ClientesMaisAlugam = _contexto.Alugueis.Take(10)
+        .GroupBy(a => new { a.ClienteId, a.Clientes.NomeClientes })
+        .Select(grupo => new
+        {
+            JogoId = grupo.Key.ClienteId,
+            NomeCliente = grupo.Key.NomeClientes,
+            TotalAlugueis = grupo.Count()
+        })
+        .OrderByDescending(x => x.TotalAlugueis)
+        .ToList();
+
+        Console.WriteLine("--- 10 Clientes Que Mais Alugam ---");
+        int posicao = 1;
+        foreach (var clientes in ClientesMaisAlugam)
+        {
+
+            Console.WriteLine($"{posicao}. Nome: {clientes.NomeCliente} - {clientes.TotalAlugueis}");
+            posicao++;
+        }
+        Console.WriteLine("");
+    }
+    #endregion
 }
 

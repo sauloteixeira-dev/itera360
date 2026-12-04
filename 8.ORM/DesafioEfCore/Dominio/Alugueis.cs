@@ -5,6 +5,7 @@ public class Alugueis
     public int AlugueisId { get; set; }
     public DateTime DataAluguel { get; set; }
     public DateTime? DataDevolucaoAluguel { get; set; }
+   
 
 
     //chave FK com clientesId
