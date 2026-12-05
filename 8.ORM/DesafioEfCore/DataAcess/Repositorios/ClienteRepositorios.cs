@@ -49,11 +49,14 @@ public class ClienteRepositorios
         if (novoCliente != null)
         {
             Console.WriteLine("----------------------------");
-            if (nome != string.Empty)
-            {
-                novoCliente.NomeClientes = nome;
-                Console.WriteLine($"Nome Alterado com Sucesso!");
-            }
+            var i = nome != string.Empty ? novoCliente.NomeClientes = nome : novoCliente.NomeClientes;
+
+            // if (nome != string.Empty)
+            // {
+
+            //     novoCliente.NomeClientes = nome;
+            //     Console.WriteLine($"Nome Alterado com Sucesso!");
+            // }
             if (email != string.Empty)
             {
                 novoCliente.EmailClientes = email;
@@ -124,4 +127,5 @@ public class ClienteRepositorios
     }
     #endregion
 }
+
 

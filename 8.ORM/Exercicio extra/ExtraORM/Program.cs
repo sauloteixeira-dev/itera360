@@ -24,7 +24,7 @@ public partial class Program
                     Console.WriteLine("Digite um número válido!");
                     continue;
                 }
-
+                
                 switch (opcao)
                 {
                     // ALUNO

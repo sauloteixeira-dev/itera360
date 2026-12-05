@@ -101,7 +101,7 @@ public class AlugueisRepositorios
             return;
         }
 
-        
+
         var ultimoAluguelDoJogo = _contexto.Alugueis
             .Where(a => a.JogosId == aluguel.JogosId)
             .OrderByDescending(a => a.AlugueisId)
@@ -144,12 +144,10 @@ public class AlugueisRepositorios
 
     public void MostrarJogosAlugadosAtrasados()
     {
-        int dias = 365;
-        var dataLimite = DateTime.Now.AddDays(-dias);
 
         var jogosAlugados = _contexto.Alugueis
             .Include(a => a.Jogos)
-            .Where(a => a.Jogos.DisponibilidadeJogo == false && a.DataAluguel <= dataLimite)
+            .Where(a => a.Jogos.DisponibilidadeJogo == false && a.DataDevolucaoAluguel <= DateTime.Now)
             .OrderBy(a => a.DataAluguel)
             .ToList();
 
