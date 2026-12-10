@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "IdItem": 1,
+    "NomeItem": "Teste 1",
+    "Disponivel": true
+  },
+  {
+    "IdItem": 2,
+    "NomeItem": "teste 2",
+    "Disponivel": true
+  }
+]

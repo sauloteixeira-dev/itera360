@@ -9,18 +9,26 @@ class Program
     {
         var itensEsportivos = new ItensEsportivos();
         var emprestimos = new Emprestimo();
+        InicializarSistema inicializar = new InicializarSistema();
         bool doWhile = true;
         int opcao;
+        Console.WriteLine("Carregando... Favor Aguardar");
+        inicializar.CriarArquivos(); //cria Pasta Files e Jsons necessários...
+
         do
         {
+            var qtdEmps = emprestimos.QuantosEmp();
+            var count = itensEsportivos.QuantosItens();
             Console.WriteLine("Selecione uma Opção:\n");
             Console.WriteLine("1 - Cadastrar novo item");
             Console.WriteLine("2 - Excluir Item");
             Console.WriteLine("3 - Editar Item");
             Console.WriteLine("4 - Mostrar todos Itens");
             Console.WriteLine("5 - Empréstimo de Item");
+            Console.WriteLine("6 - Consulta Empréstimo de Item");
+            Console.WriteLine("7 - Atualizar Empréstimo de Item");
 
-            Console.WriteLine("\n6 - Sair");
+            Console.WriteLine("\n8 - Sair");
             int.TryParse(Console.ReadLine(), out opcao);
             switch (opcao)
             {
@@ -35,7 +43,7 @@ class Program
                     int id;
                     itensEsportivos.MostrarTodosItens();
 
-                    var count = itensEsportivos.QuantosItens();
+
 
                     if (count <= 0)
                     {
@@ -81,34 +89,79 @@ class Program
                     Console.WriteLine("Todos os Itens Esportivos:");
                     itensEsportivos.MostrarTodosItens();
                     break;
-                case 5: //EMPRESTIMO ---------------------------- AQUIII----------------
+                case 5: //EMPRESTIMO
                     itensEsportivos.MostrarTodosItens();
                     Console.WriteLine("Informe o ID do item:");
                     int idItem = int.Parse(Console.ReadLine());
 
-                    //CRIAR FUNÇÃO PARA MOSTRAR TODOS CLIENTES REGISTRADOS
-                    Console.WriteLine("Informe o ID do cliente:");
-                    int idCliente = int.Parse(Console.ReadLine());
 
-                    Console.WriteLine("Data do empréstimo (dd/MM/yyyy):");
-                    DateOnly dataEmprestimo = DateOnly.ParseExact(
-                    Console.ReadLine(), "dd/MM/yyyy");
+                    if (count <= 0)
+                    {
+                        Console.WriteLine("Não há dados..");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Informe o ID do cliente:");//Id Fictício
+                        int idCliente = int.Parse(Console.ReadLine());
 
-                    Console.WriteLine("Data prevista para devolução (dd/MM/yyyy):");
-                    DateOnly dataDevolucao = DateOnly.ParseExact(
-                    Console.ReadLine(), "dd/MM/yyyy");
+                        Console.WriteLine("Informe o Nome do cliente:");//Id Fictício
+                        string nomeCliente = Console.ReadLine();
 
-                    emprestimos.AdicionarEmprestimo(idItem, idCliente, dataEmprestimo, dataDevolucao);
+                        Console.WriteLine("Data do empréstimo (dd/mm/aa):");//Data Fictícia
+                        string dataEmprestimo = Console.ReadLine();
+
+                        Console.WriteLine("Data prevista para devolução (dd/mm/aa):");//Data Fictícia
+                        string dataDevolucao = Console.ReadLine();
+
+                        emprestimos.AdicionarEmprestimo(idItem, idCliente, nomeCliente, dataEmprestimo, dataDevolucao);
+                    }
                     break;
                 case 6: //CONSULTAR EMPRESTIMO
+                    int idEmprestimo;
+
+
+                    if (qtdEmps <= 0)
+                    {
+                        Console.WriteLine("Nao há dados...");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Digite o Id do Empréstimo:");
+                        int.TryParse(Console.ReadLine(), out idEmprestimo);
+
+                        emprestimos.BuscarEmprestimoPorId(idEmprestimo);
+                    }
                     break;
                 case 7: //ATUALIZAR STATUS DO EMPRESTIMO
+                    int IdEditar;
+
+                    if (qtdEmps <= 0)
+                    {
+                        Console.WriteLine("Não há Dados...");
+                    }
+                    else
+                    {
+
+                        Console.WriteLine("Informe o ID que deseja Editar:");
+                        int.TryParse(Console.ReadLine(), out IdEditar);
+
+                        emprestimos.BuscarEmprestimoPorId(IdEditar);
+
+                        Console.WriteLine("Informe o novo Status do aluguel: A = Alugado / D = Disponível");
+                        string Alugado = Console.ReadLine().ToLower();
+
+                        emprestimos.BuscarEmprestimoPorId(IdEditar);
+
+
+                        emprestimos.EditarEmp(IdEditar, Alugado);
+                    }
                     break;
                 case 8: //SAIR
                     doWhile = false;
                     Console.WriteLine("Saindo");
                     break;
                 default:
+                    Console.WriteLine("Opção Inválida! Tente novamente!");
                     break;
             }
 

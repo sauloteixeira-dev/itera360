@@ -1,0 +1,11 @@
+[
+  {
+    "IdEmprestimo": 1,
+    "IdItem": 2,
+    "IdCliente": 123,
+    "NomeCliente": "321",
+    "DataEmprestimo": "01/04/2026",
+    "DataDevolucao": "08/09/2026",
+    "Alugado": true
+  }
+]

@@ -135,7 +135,7 @@ public class ItensEsportivos
             {
                 EncontrarId.NomeItem = novoNome;
             }
-            
+
             if (!string.IsNullOrWhiteSpace(truefalse))
             {
                 if (truefalse == "s")
@@ -175,7 +175,43 @@ public class ItensEsportivos
         return Qtd;
     }
 
+    public void BuscarEmprestimoPorId(int id)
+    {
+        string caminho = "Files/Emprestimos.json";
 
+        if (!File.Exists(caminho))
+        {
+            Console.WriteLine("Arquivo de empréstimos não encontrado!");
+            return;
+        }
+
+        string json = File.ReadAllText(caminho);
+
+        var todosEmprestimos = JsonConvert.DeserializeObject<List<Emprestimo>>(json);
+
+        if (todosEmprestimos == null || todosEmprestimos.Count == 0)
+        {
+            Console.WriteLine("Nenhum empréstimo cadastrado!");
+            return;
+        }
+
+        var emprestimo = todosEmprestimos.FirstOrDefault(x => x.IdEmprestimo == id);
+
+        if (emprestimo == null)
+        {
+            Console.WriteLine("Empréstimo não encontrado!");
+            return;
+        }
+
+        Console.WriteLine("-------------------------");
+        Console.WriteLine($"ID do Empréstimo: {emprestimo.IdEmprestimo}");
+        Console.WriteLine($"ID do Usuário: {emprestimo.IdCliente}");
+        Console.WriteLine($"Data empréstimo: {emprestimo.DataEmprestimo}");
+        Console.WriteLine($"Data Devolução: {emprestimo.DataDevolucao}");
+        string status = emprestimo.Alugado ? "Alugado" : "Disponível";
+        Console.WriteLine($"ID do Usuário: {status}");
+        Console.WriteLine("-------------------------");
+    }
 
 
 
