@@ -61,27 +61,34 @@ class Program
                 case 3: //EDITAR ITEM
                     int idEdit;
                     itensEsportivos.MostrarTodosItens();
-
-                    Console.WriteLine("Infome o Id que deseja editar: ");
-                    int.TryParse(Console.ReadLine(), out idEdit);
-
-                    //Novo Nome:
-                    Console.WriteLine("Infome o novo nome do Item (ENTER para não alterar)");
-                    string novoNome = Console.ReadLine() ?? "";
-
-                    //Nova Disponibilidade:
-                    Console.WriteLine("Infome a nova Disponibilidade do Item: S/N (ENTER para não alterar)");
-                    string novaDisp = Console.ReadLine().ToLower();
-
-                    Console.WriteLine("Deseja Salvar? S/N");
-                    string Salvar = Console.ReadLine().ToLower();
-                    if (Salvar == "s")
+                    if (count <= 0 || qtdEmps <= 0)
                     {
-                        itensEsportivos.EditarItem(idEdit, novoNome, novaDisp);
+                        Console.WriteLine("Não há dados..");
                     }
                     else
                     {
-                        Console.WriteLine("Nada Aconteceu");
+
+                        Console.WriteLine("Infome o Id que deseja editar: ");
+                        int.TryParse(Console.ReadLine(), out idEdit);
+
+                        //Novo Nome:
+                        Console.WriteLine("Infome o novo nome do Item (ENTER para não alterar)");
+                        string novoNome = Console.ReadLine() ?? "";
+
+                        //Nova Disponibilidade:
+                        Console.WriteLine("Infome a nova Disponibilidade do Item: S/N (ENTER para não alterar)");
+                        string novaDisp = Console.ReadLine().ToLower();
+
+                        Console.WriteLine("Deseja Salvar? S/N");
+                        string Salvar = Console.ReadLine().ToLower();
+                        if (Salvar == "s")
+                        {
+                            itensEsportivos.EditarItem(idEdit, novoNome, novaDisp);
+                        }
+                        else
+                        {
+                            Console.WriteLine("Nada Aconteceu");
+                        }
                     }
                     break;
                 case 4: //MOSTRAR TODOS ITENS
@@ -91,16 +98,16 @@ class Program
                     break;
                 case 5: //EMPRESTIMO
                     itensEsportivos.MostrarTodosItens();
-                    Console.WriteLine("Informe o ID do item:");
-                    int idItem = int.Parse(Console.ReadLine());
 
-
-                    if (count <= 0)
+                    if (count <= 0 || qtdEmps <= 0)
                     {
                         Console.WriteLine("Não há dados..");
                     }
                     else
                     {
+                        Console.WriteLine("Informe o ID do item:");
+                        int idItem = int.Parse(Console.ReadLine());
+
                         Console.WriteLine("Informe o ID do cliente:");//Id Fictício
                         int idCliente = int.Parse(Console.ReadLine());
 
