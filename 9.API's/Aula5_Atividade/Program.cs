@@ -99,29 +99,29 @@ class Program
                 case 5: //EMPRESTIMO
                     itensEsportivos.MostrarTodosItens();
 
-                    if (count <= 0 || qtdEmps <= 0)
-                    {
-                        Console.WriteLine("Não há dados..");
-                    }
-                    else
-                    {
-                        Console.WriteLine("Informe o ID do item:");
-                        int idItem = int.Parse(Console.ReadLine());
+                    // if (count <= 0 || qtdEmps <= 0)
+                    // {
+                    //     Console.WriteLine("Não há dados..");
+                    // }
+                    // else
+                    // {
+                    Console.WriteLine("Informe o ID do item:");
+                    int idItem = int.Parse(Console.ReadLine());
 
-                        Console.WriteLine("Informe o ID do cliente:");//Id Fictício
-                        int idCliente = int.Parse(Console.ReadLine());
+                    Console.WriteLine("Informe o ID do cliente:");//Id Fictício
+                    int idCliente = int.Parse(Console.ReadLine());
 
-                        Console.WriteLine("Informe o Nome do cliente:");//Id Fictício
-                        string nomeCliente = Console.ReadLine();
+                    Console.WriteLine("Informe o Nome do cliente:");//Id Fictício
+                    string nomeCliente = Console.ReadLine();
 
-                        Console.WriteLine("Data do empréstimo (dd/mm/aa):");//Data Fictícia
-                        string dataEmprestimo = Console.ReadLine();
+                    Console.WriteLine("Data do empréstimo (dd/mm/aa):");//Data Fictícia
+                    string dataEmprestimo = Console.ReadLine();
 
-                        Console.WriteLine("Data prevista para devolução (dd/mm/aa):");//Data Fictícia
-                        string dataDevolucao = Console.ReadLine();
+                    Console.WriteLine("Data prevista para devolução (dd/mm/aa):");//Data Fictícia
+                    string dataDevolucao = Console.ReadLine();
 
-                        emprestimos.AdicionarEmprestimo(idItem, idCliente, nomeCliente, dataEmprestimo, dataDevolucao);
-                    }
+                    emprestimos.AdicionarEmprestimo(idItem, idCliente, nomeCliente, dataEmprestimo, dataDevolucao);
+                    // }
                     break;
                 case 6: //CONSULTAR EMPRESTIMO
                     int idEmprestimo;

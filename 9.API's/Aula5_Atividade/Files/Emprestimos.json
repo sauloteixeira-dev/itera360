@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "IdEmprestimo": 1,
+    "IdItem": 1,
+    "NomeItem": null,
+    "IdCliente": 123,
+    "NomeCliente": "123",
+    "DataEmprestimo": "13/12/2026",
+    "DataDevolucao": "14/12/2026",
+    "Alugado": false
+  },
+  {
+    "IdEmprestimo": 2,
+    "IdItem": 1,
+    "NomeItem": null,
+    "IdCliente": 1,
+    "NomeCliente": "aa",
+    "DataEmprestimo": "asd",
+    "DataDevolucao": "asd",
+    "Alugado": true
+  }
+]

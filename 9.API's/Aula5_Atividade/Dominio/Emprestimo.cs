@@ -238,6 +238,9 @@ public class Emprestimo
 
         string status = EncontrarId.Alugado ? "Alugado" : "Disponível";
 
+
+
+
         Console.WriteLine($"Empréstimo atualizado com sucesso!");
         Console.WriteLine($"Novo status: {status}");
     }

@@ -16,8 +16,9 @@ namespace ConsumindoApi
 
             try
             {
-                List<Cliente> clientes = await servicoApi.ObterClienteAsync();
 
+
+                List<Cliente> clientes = await servicoApi.ObterClienteAsync();
                 foreach (var cliente in clientes)
                 {
                     Console.WriteLine($"ID: {cliente.Id}, Nome: {cliente.Nome}, Email: {cliente.Email}");
