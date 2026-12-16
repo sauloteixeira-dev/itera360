@@ -17,7 +17,7 @@ public class ClienteController : Controller
         _clientes.Add(new Cliente { Id = 3, Nome = "Pedro", Email = "" });
 
     }
-    [HttpGet("{ClienteID}")]//indicar onde vai entrar o metodo
+    [HttpGet("{ClienteID}")]
     public IActionResult Get([FromRoute] int ClienteID)//Listar clientes pelo Id
     {
         var cliente = _clientes.FirstOrDefault(c => c.Id == ClienteID);
@@ -38,6 +38,8 @@ public class ClienteController : Controller
     {
         return Ok(_clientes);
     }
+
+
     [HttpPost]
     public IActionResult Post([FromBody] Cliente cliente)//Adicionar novo cliente com Id Incremental
     {
@@ -58,6 +60,8 @@ public class ClienteController : Controller
         clienteExistente.Email = cliente.Email;
         return NoContent();//nada 204
     }
+
+    
     [HttpDelete("({clienteID})")]//Deletar pelo ID do cliente
     public IActionResult Delete([FromRoute] int clienteID)
     {

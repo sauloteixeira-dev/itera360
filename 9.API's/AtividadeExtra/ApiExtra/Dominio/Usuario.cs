@@ -1,0 +1,12 @@
+using System.Text.Json.Serialization;
+
+namespace Api.Dominio;
+
+public class Usuario
+{
+    public int Id { get; set; }
+    public string Nome { get; set; }
+    public string Email { get; set; }
+
+    public List<Tarefa> Tarefas { get; set; } = new List<Tarefa>();
+}
