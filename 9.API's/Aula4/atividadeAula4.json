@@ -1,0 +1,19 @@
+{
+    "Produtos": [
+        {
+            "id": 0,
+            "nome": "Fone TWS",
+            "preco": "30,00"
+        },
+        {
+            "id": 1,
+            "nome": "Mouse Logitec",
+            "preco": "180,00"
+        },
+        {
+            "id": 2,
+            "nome": "Teclado Logitec",
+            "preco": "90,00"
+        }
+    ]
+}
