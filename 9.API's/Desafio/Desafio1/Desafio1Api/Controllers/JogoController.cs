@@ -55,7 +55,7 @@ public class JogosController : ControllerBase
 
 
         atualizarJogo.Nome = jogo.Nome;
-        
+
 
         _jogoContext.SaveChanges();
         return Ok();
